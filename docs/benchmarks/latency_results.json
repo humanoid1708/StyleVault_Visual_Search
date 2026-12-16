@@ -1,0 +1,58 @@
+{
+  "ml_search_image": {
+    "n": 60,
+    "p50_ms": 36.5,
+    "p95_ms": 46.1,
+    "mean_ms": 41.1
+  },
+  "ml_similar": {
+    "n": 60,
+    "p50_ms": 12.9,
+    "p95_ms": 14.3,
+    "mean_ms": 13.3
+  },
+  "ml_search_text": {
+    "n": 60,
+    "p50_ms": 15.0,
+    "p95_ms": 19.3,
+    "mean_ms": 16.1
+  },
+  "api_search_by_image_e2e": {
+    "n": 60,
+    "p50_ms": 41.6,
+    "p95_ms": 50.3,
+    "mean_ms": 43.7
+  },
+  "api_similar_cold": {
+    "n": 60,
+    "p50_ms": 17.0,
+    "p95_ms": 18.8,
+    "mean_ms": 17.4
+  },
+  "api_similar_warm_cache": {
+    "n": 60,
+    "p50_ms": 2.3,
+    "p95_ms": 3.5,
+    "mean_ms": 2.8
+  },
+  "ml_search_image_concurrency_8": {
+    "n": 120,
+    "p50_ms": 138.7,
+    "p95_ms": 170.3,
+    "mean_ms": 141.3,
+    "throughput_rps": 55.5
+  },
+  "baseline_spawn_per_request_median_ms": 9470.0,
+  "speedup_median_x": 259.5,
+  "health": {
+    "status": "ok",
+    "items": 44441,
+    "model": "ViT-B-32",
+    "device": "cuda",
+    "faiss_index": "flat",
+    "candidate_pool": 1000,
+    "startup_s": 8.75,
+    "assistant_llm": false
+  },
+  "measured_at": "2026-12-16T16:45:06"
+}

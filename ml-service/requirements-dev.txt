@@ -1,0 +1,12 @@
+# Lightweight set for CI unit tests (no torch / model download needed)
+numpy>=1.24
+pandas>=2.0
+Pillow>=10.0
+scikit-image>=0.22
+faiss-cpu>=1.8
+fastapi>=0.110
+pydantic>=2.6
+langgraph>=0.2
+anthropic>=1.0
+pytest>=8
+ruff>=0.5

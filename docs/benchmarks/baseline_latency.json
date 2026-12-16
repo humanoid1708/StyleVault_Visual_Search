@@ -1,0 +1,6 @@
+{
+  "description": "Original design: Node spawns `python query_similar.py` per request (model reload each time). Catalog: 1,989 items. Measured 5 sequential runs on RTX 4050 laptop, Python 3.11, torch 2.5.1+cu121.",
+  "runs_s": [10.2, 9.47, 8.93, 9.83, 8.86],
+  "median_s": 9.47,
+  "measured_on": "2026-12-16"
+}

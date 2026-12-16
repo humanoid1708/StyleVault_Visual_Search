@@ -1,0 +1,62 @@
+# Full stack:  docker compose up --build
+# Prereqs (one-time, on the host):
+#   1. Kaggle images + styles.csv in data-pipeline/raw/        (see README "Data")
+#   2. python data-pipeline/etl.py                              (-> products_clean.csv)
+#   3. python ml-service/build_index.py                         (-> ml-service/artifacts/, GPU recommended)
+#   4. docker compose run --rm api node src/seed.js             (load MongoDB)
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 10s
+      retries: 5
+
+  ml:
+    build: ./ml-service
+    environment:
+      ARTIFACTS_DIR: /data/artifacts
+      IMAGES_DIR: /data/images
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # optional: enables the LLM stylist
+    volumes:
+      - ./ml-service/artifacts:/data/artifacts:ro
+      - ./data-pipeline/raw/images:/data/images:ro
+    deploy:
+      resources:
+        limits: { memory: 3g }
+
+  api:
+    build: ./tatacliq-backend
+    depends_on:
+      mongo: { condition: service_healthy }
+      ml: { condition: service_started }
+    environment:
+      MONGO_URI: mongodb://mongo:27017/stylevault
+      ML_SERVICE_URL: http://ml:8000
+      IMAGES_DIR: /data/images
+      CATALOG_CSV: /data/products_clean.csv
+      IMAGE_CACHE_DIR: /tmp/image-cache
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+      FRONTEND_URL: http://localhost:3000
+    volumes:
+      - ./data-pipeline/raw/images:/data/images:ro
+      - ./data-pipeline/products_clean.csv:/data/products_clean.csv:ro
+    ports: ["5000:5000"]
+
+  web:
+    build:
+      context: ./tatacliq
+      args:
+        VITE_API_URL: http://localhost:5000/api
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+        VITE_FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+        VITE_FIREBASE_STORAGE_BUCKET: ${VITE_FIREBASE_STORAGE_BUCKET:-}
+        VITE_FIREBASE_MESSAGING_SENDER_ID: ${VITE_FIREBASE_MESSAGING_SENDER_ID:-}
+        VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID:-}
+    depends_on: [api]
+    ports: ["3000:80"]
+
+volumes:
+  mongo-data:

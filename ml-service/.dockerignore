@@ -1,0 +1,6 @@
+artifacts*/
+dataset/
+tests/
+benchmarks/
+__pycache__/
+*.pyc

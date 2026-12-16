@@ -1,0 +1,17 @@
+# Inference service + indexing
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+open_clip_torch>=2.24
+faiss-cpu>=1.8
+numpy>=1.24
+pandas>=2.0
+Pillow>=10.0
+scikit-image>=0.22
+tqdm>=4.65
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+# AI stylist
+langgraph>=0.2
+anthropic>=1.0

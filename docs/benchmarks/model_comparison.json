@@ -1,0 +1,61 @@
+{
+  "subset_items": 5977,
+  "image_queries": 1000,
+  "text_queries": 400,
+  "models": {
+    "ViT-B-32/laion2b_s34b_b79k": {
+      "dim": 512,
+      "embed_images_per_s": 363.6,
+      "image_to_image": {
+        "P@10_type": 0.7923,
+        "P@10_type+colour": 0.2503,
+        "mAP@10": 0.7425,
+        "nDCG@10": 0.5093,
+        "Hit@1": 0.853
+      },
+      "text_to_image": {
+        "P@10_type": 0.688,
+        "P@10_type+colour": 0.381,
+        "mAP@10": 0.6217,
+        "nDCG@10": 0.6188,
+        "Hit@1": 0.8
+      }
+    },
+    "ViT-B-16-SigLIP/webli": {
+      "dim": 768,
+      "embed_images_per_s": 144.5,
+      "image_to_image": {
+        "P@10_type": 0.7977,
+        "P@10_type+colour": 0.2422,
+        "mAP@10": 0.7486,
+        "nDCG@10": 0.5014,
+        "Hit@1": 0.849
+      },
+      "text_to_image": {
+        "P@10_type": 0.7212,
+        "P@10_type+colour": 0.391,
+        "mAP@10": 0.6554,
+        "nDCG@10": 0.6368,
+        "Hit@1": 0.805
+      }
+    },
+    "hf-hub:Marqo/marqo-fashionSigLIP": {
+      "dim": 768,
+      "embed_images_per_s": 142.2,
+      "image_to_image": {
+        "P@10_type": 0.7979,
+        "P@10_type+colour": 0.2728,
+        "mAP@10": 0.7494,
+        "nDCG@10": 0.5251,
+        "Hit@1": 0.853
+      },
+      "text_to_image": {
+        "P@10_type": 0.6947,
+        "P@10_type+colour": 0.397,
+        "mAP@10": 0.6319,
+        "nDCG@10": 0.6388,
+        "Hit@1": 0.8225
+      }
+    }
+  }
+}

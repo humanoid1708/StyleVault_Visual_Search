@@ -1,0 +1,9 @@
+{
+  "images": 200,
+  "source_resolution": "60x80 JPEG (Kaggle 'small' dataset)",
+  "original_total_kb": 2551.1,
+  "webp_total_kb": 147.8,
+  "webp_saving_pct": 94.2,
+  "avif_total_kb": 173.8,
+  "avif_saving_pct": 93.2
+}

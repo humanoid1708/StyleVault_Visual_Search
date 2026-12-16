@@ -1,0 +1,73 @@
+{
+  "catalog_items": 44441,
+  "article_types": 142,
+  "queries": {
+    "validation": 1000,
+    "test": 1000
+  },
+  "k": 10,
+  "candidate_pool": 1000,
+  "model": "ViT-B-32",
+  "tuned_weights": {
+    "clip": 0.3,
+    "color": 0.1,
+    "pattern": 0.0,
+    "type": 0.6,
+    "hard_type_filter": false,
+    "validation_nDCG@10": 0.6114,
+    "configs_tried": 572
+  },
+  "production_code_agreement": "48/50 queries identical top-10 vs HybridSearcher.search_vectors",
+  "results_test": {
+    "CLIP only": {
+      "P@10_type": 0.8486,
+      "P@10_type+colour": 0.3612,
+      "mAP@10": 0.8095,
+      "nDCG@10": 0.55,
+      "Hit@1": 0.897
+    },
+    "Colour only": {
+      "P@10_type": 0.1815,
+      "P@10_type+colour": 0.0963,
+      "mAP@10": 0.1171,
+      "nDCG@10": 0.1385,
+      "Hit@1": 0.252
+    },
+    "Texture only": {
+      "P@10_type": 0.2364,
+      "P@10_type+colour": 0.0564,
+      "mAP@10": 0.1509,
+      "nDCG@10": 0.1255,
+      "Hit@1": 0.29
+    },
+    "CLIP+colour+texture (old weights, no type)": {
+      "P@10_type": 0.6789,
+      "P@10_type+colour": 0.343,
+      "mAP@10": 0.6178,
+      "nDCG@10": 0.4841,
+      "Hit@1": 0.796
+    },
+    "Full hybrid, old weights, full scan": {
+      "P@10_type": 0.8476,
+      "P@10_type+colour": 0.4097,
+      "mAP@10": 0.8309,
+      "nDCG@10": 0.5786,
+      "Hit@1": 0.873
+    },
+    "Full hybrid, old weights, FAISS pool=1000 (production)": {
+      "P@10_type": 0.8542,
+      "P@10_type+colour": 0.4126,
+      "mAP@10": 0.8367,
+      "nDCG@10": 0.5819,
+      "Hit@1": 0.874
+    },
+    "Full hybrid, TUNED weights, pool=1000": {
+      "P@10_type": 0.8912,
+      "P@10_type+colour": 0.4277,
+      "mAP@10": 0.8917,
+      "nDCG@10": 0.6044,
+      "Hit@1": 0.892
+    }
+  },
+  "seconds": 47.7
+}
