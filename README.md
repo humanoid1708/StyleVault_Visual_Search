@@ -1,5 +1,12 @@
 # StyleVault — Multimodal Visual Search for Fashion E-Commerce
 
+[![CI](https://github.com/humanoid1708/StyleVault_Visual_Search/actions/workflows/ci.yml/badge.svg)](https://github.com/humanoid1708/StyleVault_Visual_Search/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+
 Upload a photo, describe an outfit in plain words, or chat with an AI stylist — StyleVault finds
 matching products across a **44,441-item fashion catalog** in **~40 ms**.
 
